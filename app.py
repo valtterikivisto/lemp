@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, render_template
 import mysql.connector
 
 app = Flask(__name__)
@@ -12,13 +12,13 @@ def home():
         database = "exampledb"
     )
     cursor = conn.cursor()
-    cursor.execute("SELECT 'Testataan!'")
+    cursor.execute("SELECT CURRENT_TIME()")
     result = cursor.fetchone()
 
     cursor.close
     conn.close
-
-    return f"<h1>{result[0]}</h1>"
+    return render_template(time=result[0])
+    
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000)
