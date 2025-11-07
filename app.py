@@ -17,7 +17,7 @@ def home():
 
     cursor.close
     conn.close
-    return render_template(time=result[0])
+    return render_template("index.html", time=result[0])
     
 
 if __name__ == '__main__':
